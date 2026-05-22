@@ -1,5 +1,7 @@
 # server-recon
 
+**English | [中文](README.zh.md)**
+
 A [Claude Code](https://docs.claude.com/en/docs/claude-code) **skill** that investigates an unfamiliar Linux/Unix server and produces a single, self-contained HTML report describing what's running on it — system basics, listening services, containers, scheduled jobs, and the inferred dependencies between services.
 
 Point Claude at a box you just inherited ("摸底/接手/盘点 this server", "tell me what's running here") and it does iterative, **read-only** discovery: probes the environment, scans broadly, digs into each unknown service until it can explain it, and writes up a conclusions-first report a new operator can actually read.
@@ -13,9 +15,12 @@ The report leads with conclusions and pushes raw data to the back:
 3. **Things to watch** — operational findings as cards (consequence + suggested fix), worst first.
 4. **Detailed reference** — host, network/ports, per-service cards, containers, scheduled jobs — folded, for looking things up.
 
-**▶ Live demo:** open [`examples/demo.html`](examples/demo.html) — or preview it in the browser via
-[htmlpreview.github.io](https://htmlpreview.github.io/?https://github.com/3927o/server-recon-skill/blob/main/examples/demo.html).
-It's rendered from [`examples/demo.json`](examples/demo.json), a **fictional** production box (`app-prod-01`) deliberately seeded with a full range of findings — exposed Redis/Elasticsearch, a suspicious cron job, an unidentified binary, containers, and an EOL service — to show every part of the layout.
+**▶ Live demo** (preview in the browser via htmlpreview.github.io):
+
+- **English** — [`examples/demo.html`](examples/demo.html) · [open in browser](https://htmlpreview.github.io/?https://github.com/3927o/server-recon-skill/blob/main/examples/demo.html)
+- **中文** — [`examples/demo.zh.html`](examples/demo.zh.html) · [open in browser](https://htmlpreview.github.io/?https://github.com/3927o/server-recon-skill/blob/main/examples/demo.zh.html)
+
+Both are rendered from a **fictional** production box (`app-prod-01`) deliberately seeded with a full range of findings — exposed Redis/Elasticsearch, a suspicious cron job, an unidentified binary, containers, and an EOL service — to show every part of the layout. Source inputs: [`examples/demo.json`](examples/demo.json) / [`examples/demo.zh.json`](examples/demo.zh.json).
 
 ## Install
 
@@ -56,8 +61,10 @@ server-recon/
 ├── scripts/
 │   └── render.py             # pure-stdlib Python: staging JSON → single-file HTML
 └── examples/
-    ├── demo.json             # fictional sample input
-    └── demo.html             # rendered sample report
+    ├── demo.json             # fictional sample input (English)
+    ├── demo.html             # rendered sample report (English)
+    ├── demo.zh.json          # fictional sample input (Chinese)
+    └── demo.zh.html          # rendered sample report (Chinese)
 ```
 
 ## Rendering manually
